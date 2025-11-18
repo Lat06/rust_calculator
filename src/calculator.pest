@@ -1,0 +1,20 @@
+WHITESPACE = _{ " " }
+
+integer = @{ ASCII_DIGIT+ }
+
+unary_minus = { "-" }
+
+bin_op   = _{ add | subtract | multiply | divide | modulo }
+add      =  { "+" }
+subtract =  { "-" }
+multiply =  { "*" }
+divide   =  { "/" }
+modulo   =  { "%" }
+
+primary = _{ integer | "(" ~ expr ~ ")" }
+
+atom = _{ unary_minus? ~ primary }
+
+expr = { atom ~ (bin_op ~ atom)* }
+
+equation = _{ SOI ~ expr ~ EOI }
